@@ -1,0 +1,23 @@
+server:
+  port: 8080
+  log_level: "info"
+  # Change this to a long random string in production!
+  # Generate one with: openssl rand -hex 32
+  jwt_secret: "change-me-in-production-use-openssl-rand-hex-32"
+  jwt_expiration_hours: 24
+
+database:
+  host: "127.0.0.1"
+  port: 5432
+  user: "postgres"
+  password: "password"
+  dbname: "crsp"
+  sslmode: "disable"
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0
+
+rules:
+  directory: "/etc/crsp/rules"

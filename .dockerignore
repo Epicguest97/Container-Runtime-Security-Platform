@@ -1,0 +1,4 @@
+bin/
+.git/
+frontend/node_modules/
+*.md

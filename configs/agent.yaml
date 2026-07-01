@@ -1,0 +1,13 @@
+agent:
+  id: "agent-host-01"
+  server_url: "127.0.0.1:8080"
+  log_level: "info"
+  docker_socket: "unix:///var/run/docker.sock"
+  enable_ebpf: false
+  ebpf:
+    btf_path: ""
+  # How often (seconds) to re-sync the active container list at startup
+  sync_interval_sec: 10
+  filters:
+    # Images to exclude from monitoring (infrastructure containers)
+    exclude_images: []

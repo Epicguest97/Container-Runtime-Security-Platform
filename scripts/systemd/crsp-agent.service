@@ -1,0 +1,35 @@
+[Unit]
+Description=Container Runtime Security Platform — Collector Agent
+Documentation=https://github.com/your-org/crsp
+After=network-online.target crsp-server.service docker.service
+Wants=network-online.target docker.service
+# Agent should start after the server is up so event forwarding succeeds.
+Requires=crsp-server.service
+
+[Service]
+Type=simple
+# The agent MUST run as root to access /proc, cgroups, and Docker socket.
+User=root
+Group=root
+
+ExecStart=/usr/local/bin/crsp-agent -config /etc/crsp/agent.yaml
+
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=15s
+
+# The agent intentionally needs broad host access:
+#   - /proc (process enumeration)
+#   - /sys/fs/cgroup (container ID resolution)
+#   - /var/run/docker.sock (Docker events)
+#   - CAP_SYS_PTRACE (future: eBPF attachment)
+#   - CAP_NET_ADMIN   (future: netlink socket monitoring)
+CapabilityBoundingSet=CAP_SYS_PTRACE CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+
+# Log to journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=crsp-agent
+
+[Install]
+WantedBy=multi-user.target

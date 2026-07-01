@@ -1,0 +1,39 @@
+[Unit]
+Description=Container Runtime Security Platform — Server
+Documentation=https://github.com/your-org/crsp
+After=network-online.target postgresql.service redis.service
+Wants=network-online.target
+Requires=postgresql.service redis.service
+
+[Service]
+Type=simple
+User=crsp
+Group=crsp
+
+# Binary and config
+ExecStart=/usr/local/bin/crsp-server -config /etc/crsp/server.yaml
+
+# Restart policy
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/crsp
+CapabilityBoundingSet=
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Stdout → journald (view with: journalctl -u crsp-server -f)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=crsp-server
+
+[Install]
+WantedBy=multi-user.target
